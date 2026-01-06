@@ -1,0 +1,74 @@
+# Binaries for programs and plugins
+*.exe
+*.dll
+*.so
+*.dylib
+bin/
+
+# Test binary, built with `go test -c`
+*.test
+
+# Output of the go coverage tool
+*.out
+
+# Dependency directories
+vendor/
+
+# Go workspace file
+go.work
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build output
+dist/
+build/
+
+# Logs
+*.log
+logs/
+
+# Coverage and profiling
+coverage.out
+cover.out
+*.prof
+coverage/
+
+# PID/status files
+*.pid
+*_status.txt
+
+# Docker and environment
+.env
+.env.*
+docker-compose.override.yml
+
+# Android / Gradle
+.gradle/
+local.properties
+.cxx/
+*.keystore
+
+# Databases and generated files
+*.db
+*.sqlite
+*.sql.gz
+
+# Misc
+node_modules/
+tmp/
+temp/
+*.tmp

@@ -1,0 +1,71 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: book-rag-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root}
+      MYSQL_DATABASE: ${DB_NAME:-book_db}
+      MYSQL_USER: ${DB_USER:-bookuser}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-bookpass}
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./scripts/init.sql:/docker-entrypoint-initdb.d/01-init.sql
+    networks:
+      - book-rag-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "${DB_USER:-bookuser}", "-p${DB_PASSWORD:-bookpass}"]
+      timeout: 20s
+      retries: 10
+      interval: 10s
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: book-rag-qdrant
+    restart: unless-stopped
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    networks:
+      - book-rag-network
+    environment:
+      - QDRANT_API_KEY=${QDRANT_API_KEY:-}
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O- http://localhost:6333/health || exit 1"]
+      timeout: 10s
+      retries: 5
+      interval: 5s
+      start_period: 10s
+
+  server:
+    build: .
+    container_name: book-rag-server
+    restart: unless-stopped
+    ports:
+      - "9090:8080"
+    env_file: .env
+    environment:
+      DB_HOST: mysql
+      QDRANT_HOST: qdrant
+      USE_MOCK_LLM: "false"
+    volumes:
+      - ./docs:/docs
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - book-rag-network
+
+volumes:
+  mysql_data:
+    driver: local
+  qdrant_data:
+    driver: local
+
+networks:
+  book-rag-network:
+    driver: bridge
