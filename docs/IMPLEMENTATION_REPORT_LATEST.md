@@ -109,7 +109,7 @@ Recommendations (Ranked with Explanations)
 ### Current .env Settings (Relevant Section)
 ```dotenv
 # Gemini API Key (Tier 1 Billing)
-GEMINI_API_KEY=AIzaSyC3vNSxX_doU4uZZd1yQ7a_SEHxk-Sym8w
+GEMINI_API_KEY=your-api-key
 
 # Base Models
 GEMINI_MODEL_NAME=models/gemini-2.5-flash
